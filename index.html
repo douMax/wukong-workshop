@@ -1,587 +1,742 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>环境安装教程 — AI 辅助科研 Workshop</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>环境安装教程 — Workshop</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  :root {
-    --bg: #f5f4f0;
-    --surface: #ffffff;
-    --surface2: #f0efe9;
-    --border: rgba(0,0,0,0.1);
-    --border-md: rgba(0,0,0,0.18);
-    --text: #1a1917;
-    --text-muted: #6b6a65;
-    --text-faint: #9b9a95;
-    --blue: #1a5fb4;
-    --blue-bg: #e8f0fb;
-    --blue-border: #b8d0f0;
-    --green: #1c6f35;
-    --green-bg: #e6f4ea;
-    --green-border: #a8d5b5;
-    --amber: #7a4800;
-    --amber-bg: #fef3e2;
-    --amber-border: #f0cc84;
-    --red: #8b1a1a;
-    --red-bg: #fce8e8;
-    --red-border: #f0a8a8;
-    --mono: 'DM Mono', monospace;
-    --sans: 'Noto Sans SC', sans-serif;
-  }
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface2: #f0efe9;
+      --border: rgba(0, 0, 0, 0.1);
+      --border-md: rgba(0, 0, 0, 0.18);
+      --text: #1a1917;
+      --text-muted: #6b6a65;
+      --text-faint: #9b9a95;
+      --blue: #1a5fb4;
+      --blue-bg: #e8f0fb;
+      --blue-border: #b8d0f0;
+      --green: #1c6f35;
+      --green-bg: #e6f4ea;
+      --green-border: #a8d5b5;
+      --amber: #7a4800;
+      --amber-bg: #fef3e2;
+      --amber-border: #f0cc84;
+      --red: #8b1a1a;
+      --red-bg: #fce8e8;
+      --red-border: #f0a8a8;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Noto Sans SC', sans-serif;
+    }
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    line-height: 1.7;
-  }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
 
-  /* HEADER */
-  header {
-    background: var(--text);
-    color: #fff;
-    padding: 3rem 2rem 2.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,0.03) 0px,
-      rgba(255,255,255,0.03) 1px,
-      transparent 1px,
-      transparent 48px
-    );
-  }
-  .header-inner { max-width: 800px; margin: 0 auto; position: relative; }
-  .header-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: rgba(255,255,255,0.45);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-  header h1 {
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    margin-bottom: 0.75rem;
-  }
-  header p {
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    max-width: 480px;
-  }
-  .header-chips {
-    display: flex;
-    gap: 8px;
-    margin-top: 1.25rem;
-    flex-wrap: wrap;
-  }
-  .chip {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.2);
-    color: rgba(255,255,255,0.7);
-  }
+    /* HEADER */
+    header {
+      background: var(--text);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
 
-  /* MAIN */
-  main { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 48px);
+    }
 
-  /* TABS */
-  .tabs {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 1.5rem;
-    background: var(--surface2);
-    padding: 4px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-  }
-  .tab {
-    flex: 1;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 500;
-    font-family: var(--sans);
-    cursor: pointer;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: var(--text-muted);
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-  .tab:hover:not(.active) { color: var(--text); background: rgba(0,0,0,0.04); }
-  .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
 
-  /* PANEL */
-  .panel { display: none; animation: fadeIn 0.2s ease; }
-  .panel.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .header-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
 
-  /* SECTION */
-  .section { margin-bottom: 2rem; }
-  .section-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .badge {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: 20px;
-    background: var(--blue-bg);
-    color: var(--blue);
-    border: 1px solid var(--blue-border);
-    letter-spacing: 0.03em;
-  }
-  .badge-req { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
-  .badge-opt { background: var(--surface2); color: var(--text-muted); border-color: var(--border); }
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
 
-  hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+    header p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 480px;
+    }
 
-  /* STEPS */
-  .step { display: flex; gap: 14px; margin-bottom: 1.1rem; }
-  .step-num {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    border: 1px solid var(--border-md);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-muted);
-    flex-shrink: 0;
-    margin-top: 2px;
-    background: var(--surface);
-  }
-  .step-body { flex: 1; }
-  .step-body > p { font-size: 14px; color: var(--text); margin-bottom: 5px; }
-  .step-body .sub { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+    .header-chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
 
-  /* CODE */
-  code {
-    font-family: var(--mono);
-    font-size: 12px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    color: var(--text);
-  }
-  .code-block {
-    font-family: var(--mono);
-    font-size: 13px;
-    background: #1a1917;
-    color: #e8e6e0;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin: 6px 0;
-    line-height: 1.75;
-    overflow-x: auto;
-    white-space: pre;
-  }
-  .code-block .comment { color: #6b6a65; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+    }
 
-  /* LINK BTN */
-  a.link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--blue);
-    border: 1px solid var(--blue-border);
-    border-radius: 6px;
-    padding: 5px 12px;
-    text-decoration: none;
-    background: var(--blue-bg);
-    transition: all 0.15s;
-    margin: 4px 0;
-  }
-  a.link-btn:hover { background: #d0e4f8; }
+    /* MAIN */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
 
-  /* CALLOUTS */
-  .tip, .success-box, .warn-box {
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 13px;
-    line-height: 1.65;
-    margin: 8px 0;
-  }
-  .tip { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
-  .success-box { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
-  .warn-box { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); }
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.5rem;
+      background: var(--surface2);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
 
-  /* EXT CARDS */
-  .ext-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 8px;
-    transition: border-color 0.15s;
-  }
-  .ext-card:hover { border-color: var(--border-md); }
-  .ext-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .ext-name { font-size: 14px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
-  .ext-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .tab {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--sans);
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
 
-  /* FOOTER */
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-faint);
-    padding: 2rem 1rem;
-    border-top: 1px solid var(--border);
-    font-family: var(--mono);
-  }
+    .tab:hover:not(.active) {
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.04);
+    }
 
-  @media (max-width: 560px) {
-    header { padding: 2rem 1.25rem 1.75rem; }
-    main { padding: 1.5rem 1rem 3rem; }
-    .tab { font-size: 12px; padding: 7px 8px; }
-    .code-block { font-size: 12px; }
-  }
-</style>
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* PANEL */
+    .panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      letter-spacing: 0.03em;
+    }
+
+    .badge-req {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .badge-opt {
+      background: var(--surface2);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.75rem 0;
+    }
+
+    /* STEPS */
+    .step {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 1.1rem;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--surface);
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-body>p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .step-body .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* CODE */
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text);
+    }
+
+    .code-block {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: #1a1917;
+      color: #e8e6e0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 6px 0;
+      line-height: 1.75;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .code-block .comment {
+      color: #6b6a65;
+    }
+
+    /* LINK BTN */
+    a.link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      text-decoration: none;
+      background: var(--blue-bg);
+      transition: all 0.15s;
+      margin: 4px 0;
+    }
+
+    a.link-btn:hover {
+      background: #d0e4f8;
+    }
+
+    /* CALLOUTS */
+    .tip,
+    .success-box,
+    .warn-box {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 8px 0;
+    }
+
+    .tip {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .success-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .warn-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    /* EXT CARDS */
+    .ext-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .ext-card:hover {
+      border-color: var(--border-md);
+    }
+
+    .ext-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .ext-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ext-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-faint);
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 2rem 1.25rem 1.75rem;
+      }
+
+      main {
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .tab {
+        font-size: 12px;
+        padding: 7px 8px;
+      }
+
+      .code-block {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="header-tag">AI 辅助科研 Workshop</div>
-    <h1>环境安装教程</h1>
-    <p>VS Code + Python — Windows &amp; macOS 安装指南</p>
-    <div class="header-chips">
-      <span class="chip">Python 3.11+</span>
-      <span class="chip">VS Code</span>
-      <span class="chip">pip</span>
-      <span class="chip">numpy · pandas · matplotlib</span>
+  <header>
+    <div class="header-inner">
+      <div class="header-tag">AI 辅助科研 Workshop</div>
+      <h1>环境安装教程</h1>
+      <p>VS Code + Python — Windows &amp; macOS 安装指南</p>
+      <div class="header-chips">
+        <span class="chip">Python 3.11+</span>
+        <span class="chip">VS Code</span>
+        <span class="chip">pip</span>
+        <span class="chip">numpy · pandas · matplotlib</span>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('win')">🪟 Windows</button>
-    <button class="tab" onclick="switchTab('mac')">🍎 macOS</button>
-    <button class="tab" onclick="switchTab('ext')">🧩 VS Code 插件</button>
-    <button class="tab" onclick="switchTab('verify')">✅ 验证安装</button>
-  </div>
+  <main>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('win')">🪟 Windows</button>
+      <button class="tab" onclick="switchTab('mac')">🍎 macOS</button>
+      <button class="tab" onclick="switchTab('ext')">🧩 VS Code 插件</button>
+      <button class="tab" onclick="switchTab('verify')">✅ 验证安装</button>
+    </div>
 
-  <!-- WINDOWS -->
-  <div class="panel active" id="panel-win">
-    <div class="section">
-      <div class="section-title">第一步：安装 Python <span class="badge">Python 3.11+</span></div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>前往官网下载安装包</p>
-          <a class="link-btn" href="https://www.python.org/downloads/" target="_blank">↗ python.org/downloads</a>
-          <p class="sub">点击黄色大按钮 "Download Python 3.x.x"，下载 <code>.exe</code> 文件</p>
+    <!-- WINDOWS -->
+    <div class="panel active" id="panel-win">
+      <div class="section">
+        <div class="section-title">第一步：安装 Python <span class="badge">Python 3.11+</span></div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>前往官网下载安装包</p>
+            <a class="link-btn" href="https://www.python.org/downloads/" target="_blank">↗ python.org/downloads</a>
+            <p class="sub">点击黄色大按钮 "Download Python 3.x.x"，下载 <code>.exe</code> 文件</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>运行安装程序 — 关键步骤</p>
+            <div class="tip">⚠️ 安装界面底部务必勾选 <strong>"Add Python to PATH"</strong>，否则终端无法识别 python 命令</div>
+            <p class="sub" style="margin-top:8px;">然后点击 "Install Now" 完成安装</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>打开命令提示符（Win + R → 输入 <code>cmd</code>）验证安装</p>
+            <div class="code-block">python --version</div>
+            <p class="sub">应输出类似 <code>Python 3.11.x</code></p>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>运行安装程序 — 关键步骤</p>
-          <div class="tip">⚠️ 安装界面底部务必勾选 <strong>"Add Python to PATH"</strong>，否则终端无法识别 python 命令</div>
-          <p class="sub" style="margin-top:8px;">然后点击 "Install Now" 完成安装</p>
+      <hr class="divider">
+      <div class="section">
+        <div class="section-title">第二步：安装 VS Code</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>下载 Windows 版安装包</p>
+            <a class="link-btn" href="https://code.visualstudio.com/download" target="_blank">↗
+              code.visualstudio.com/download</a>
+            <p class="sub">选择 "Windows" — 下载 <code>VSCodeSetup-x64-x.x.x.exe</code></p>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <p>打开命令提示符（Win + R → 输入 <code>cmd</code>）验证安装</p>
-          <div class="code-block">python --version</div>
-          <p class="sub">应输出类似 <code>Python 3.11.x</code></p>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>运行安装程序，推荐勾选以下选项：</p>
+            <p class="sub">✓ 添加到 PATH<br>✓ 注册为支持的文件类型的编辑器<br>✓ 添加"用 Code 打开"到右键菜单</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>安装完成后启动 VS Code，用快捷键唤出集成终端</p>
+            <p class="sub">按 <code>Ctrl + `</code>（反引号）打开终端面板，后续所有命令都在这里运行</p>
+          </div>
         </div>
       </div>
     </div>
-    <hr class="divider">
-    <div class="section">
-      <div class="section-title">第二步：安装 VS Code</div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>下载 Windows 版安装包</p>
-          <a class="link-btn" href="https://code.visualstudio.com/download" target="_blank">↗ code.visualstudio.com/download</a>
-          <p class="sub">选择 "Windows" — 下载 <code>VSCodeSetup-x64-x.x.x.exe</code></p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>运行安装程序，推荐勾选以下选项：</p>
-          <p class="sub">✓ 添加到 PATH<br>✓ 注册为支持的文件类型的编辑器<br>✓ 添加"用 Code 打开"到右键菜单</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <p>安装完成后启动 VS Code，用快捷键唤出集成终端</p>
-          <p class="sub">按 <code>Ctrl + `</code>（反引号）打开终端面板，后续所有命令都在这里运行</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- MACOS -->
-  <div class="panel" id="panel-mac">
-    <div class="section">
-      <div class="section-title">方式 A：官网安装 <span class="badge">推荐新手</span></div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>下载 Python 安装包</p>
-          <a class="link-btn" href="https://www.python.org/downloads/macos/" target="_blank">↗ python.org/downloads/macos</a>
-          <p class="sub">下载最新的 <code>.pkg</code> 文件，双击按提示安装</p>
+    <!-- MACOS -->
+    <div class="panel" id="panel-mac">
+      <div class="section">
+        <div class="section-title">方式 A：官网安装 <span class="badge">推荐新手</span></div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>下载 Python 安装包</p>
+            <a class="link-btn" href="https://www.python.org/downloads/macos/" target="_blank">↗
+              python.org/downloads/macos</a>
+            <p class="sub">下载最新的 <code>.pkg</code> 文件，双击按提示安装</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>安装后运行证书脚本（重要，否则网络请求会报错）</p>
+            <p class="sub">在 Finder 中找到 <code>/Applications/Python 3.x/</code> 文件夹，双击运行
+              <code>Install Certificates.command</code></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>打开终端验证</p>
+            <div class="code-block">python3 --version</div>
+            <p class="sub">macOS 上请使用 <code>python3</code>，系统自带的 <code>python</code> 是旧版 Python 2</p>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>安装后运行证书脚本（重要，否则网络请求会报错）</p>
-          <p class="sub">在 Finder 中找到 <code>/Applications/Python 3.x/</code> 文件夹，双击运行 <code>Install Certificates.command</code></p>
+      <hr class="divider">
+      <div class="section">
+        <div class="section-title">方式 B：Homebrew 安装 <span class="badge">推荐有经验用户</span></div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>若没有 Homebrew，先安装（在终端运行）</p>
+            <div class="code-block">/bin/bash -c "$(curl -fsSL
+              https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>通过 Homebrew 安装 Python</p>
+            <div class="code-block">brew install python</div>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <p>打开终端验证</p>
-          <div class="code-block">python3 --version</div>
-          <p class="sub">macOS 上请使用 <code>python3</code>，系统自带的 <code>python</code> 是旧版 Python 2</p>
+      <hr class="divider">
+      <div class="section">
+        <div class="section-title">安装 VS Code（macOS）</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>下载 macOS 版</p>
+            <a class="link-btn" href="https://code.visualstudio.com/download" target="_blank">↗
+              code.visualstudio.com/download</a>
+            <p class="sub">⚠️ 注意区分芯片：M 系列芯片选 <strong>"Apple Silicon"</strong>，Intel 芯片选
+              <strong>"Intel"</strong><br>不确定的话：苹果菜单 → 关于本机 → 查看"芯片"或"处理器"</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>解压 zip，将 <code>Visual Studio Code.app</code> 拖入 <code>/Applications</code> 文件夹</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>安装命令行工具（推荐）</p>
+            <p class="sub">打开 VS Code → 按 <code>Cmd + Shift + P</code> → 搜索 "Shell Command" → 点击 <strong>"Install 'code'
+                command in PATH"</strong></p>
+            <div class="code-block"><span class="comment"># 之后可在终端用此命令直接打开项目</span>
+              code . </div>
+          </div>
         </div>
       </div>
     </div>
-    <hr class="divider">
-    <div class="section">
-      <div class="section-title">方式 B：Homebrew 安装 <span class="badge">推荐有经验用户</span></div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>若没有 Homebrew，先安装（在终端运行）</p>
-          <div class="code-block">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>通过 Homebrew 安装 Python</p>
-          <div class="code-block">brew install python</div>
-        </div>
-      </div>
-    </div>
-    <hr class="divider">
-    <div class="section">
-      <div class="section-title">安装 VS Code（macOS）</div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>下载 macOS 版</p>
-          <a class="link-btn" href="https://code.visualstudio.com/download" target="_blank">↗ code.visualstudio.com/download</a>
-          <p class="sub">⚠️ 注意区分芯片：M 系列芯片选 <strong>"Apple Silicon"</strong>，Intel 芯片选 <strong>"Intel"</strong><br>不确定的话：苹果菜单 → 关于本机 → 查看"芯片"或"处理器"</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>解压 zip，将 <code>Visual Studio Code.app</code> 拖入 <code>/Applications</code> 文件夹</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <p>安装命令行工具（推荐）</p>
-          <p class="sub">打开 VS Code → 按 <code>Cmd + Shift + P</code> → 搜索 "Shell Command" → 点击 <strong>"Install 'code' command in PATH"</strong></p>
-          <div class="code-block"><span class="comment"># 之后可在终端用此命令直接打开项目</span>
-code .  </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- EXTENSIONS -->
-  <div class="panel" id="panel-ext">
-    <div class="section">
-      <div class="section-title">必装插件</div>
-      <div class="ext-card">
-        <div class="ext-icon" style="background:#e8f0fb;">🐍</div>
-        <div>
-          <div class="ext-name">Python <span class="badge badge-req">必装</span></div>
-          <div class="ext-desc">微软官方插件 — 语法高亮、自动补全、调试、虚拟环境管理</div>
+    <!-- EXTENSIONS -->
+    <div class="panel" id="panel-ext">
+      <div class="section">
+        <div class="section-title">必装插件</div>
+        <div class="ext-card">
+          <div class="ext-icon" style="background:#e8f0fb;">🐍</div>
+          <div>
+            <div class="ext-name">Python <span class="badge badge-req">必装</span></div>
+            <div class="ext-desc">微软官方插件 — 语法高亮、自动补全、调试、虚拟环境管理</div>
+          </div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-icon" style="background:#fef3e2;">📓</div>
+          <div>
+            <div class="ext-name">Jupyter <span class="badge badge-req">必装</span></div>
+            <div class="ext-desc">在 VS Code 内运行 .ipynb Notebook，非常适合教学演示</div>
+          </div>
         </div>
       </div>
-      <div class="ext-card">
-        <div class="ext-icon" style="background:#fef3e2;">📓</div>
-        <div>
-          <div class="ext-name">Jupyter <span class="badge badge-req">必装</span></div>
-          <div class="ext-desc">在 VS Code 内运行 .ipynb Notebook，非常适合教学演示</div>
+      <div class="section">
+        <div class="section-title">推荐插件</div>
+        <div class="ext-card">
+          <div class="ext-icon" style="background:#e6f4ea;">🔬</div>
+          <div>
+            <div class="ext-name">Pylance <span class="badge badge-opt">推荐</span></div>
+            <div class="ext-desc">更强的类型检查和智能提示，安装 Python 插件时通常会自动推荐</div>
+          </div>
+        </div>
+        <div class="ext-card">
+          <div class="ext-icon" style="background:#f0efe9;">🎨</div>
+          <div>
+            <div class="ext-name">indent-rainbow <span class="badge badge-opt">可选</span></div>
+            <div class="ext-desc">用颜色区分缩进层级，Python 初学者特别友好</div>
+          </div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="section">
+        <div class="section-title">如何安装插件</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>打开扩展面板</p>
+            <p class="sub">左侧栏点击方块图标（Extensions），或按 <code>Ctrl+Shift+X</code>（macOS: <code>Cmd+Shift+X</code>）</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>搜索插件名，点击 <strong>Install</strong> 即可</p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="section">
-      <div class="section-title">推荐插件</div>
-      <div class="ext-card">
-        <div class="ext-icon" style="background:#e6f4ea;">🔬</div>
-        <div>
-          <div class="ext-name">Pylance <span class="badge badge-opt">推荐</span></div>
-          <div class="ext-desc">更强的类型检查和智能提示，安装 Python 插件时通常会自动推荐</div>
-        </div>
-      </div>
-      <div class="ext-card">
-        <div class="ext-icon" style="background:#f0efe9;">🎨</div>
-        <div>
-          <div class="ext-name">indent-rainbow <span class="badge badge-opt">可选</span></div>
-          <div class="ext-desc">用颜色区分缩进层级，Python 初学者特别友好</div>
-        </div>
-      </div>
-    </div>
-    <hr class="divider">
-    <div class="section">
-      <div class="section-title">如何安装插件</div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>打开扩展面板</p>
-          <p class="sub">左侧栏点击方块图标（Extensions），或按 <code>Ctrl+Shift+X</code>（macOS: <code>Cmd+Shift+X</code>）</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>搜索插件名，点击 <strong>Install</strong> 即可</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- VERIFY -->
-  <div class="panel" id="panel-verify">
-    <div class="section">
-      <div class="section-title">安装验证清单</div>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <p>验证 Python 版本</p>
-          <div class="code-block"><span class="comment"># Windows</span>
-python --version
+    <!-- VERIFY -->
+    <div class="panel" id="panel-verify">
+      <div class="section">
+        <div class="section-title">安装验证清单</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>验证 Python 版本</p>
+            <div class="code-block"><span class="comment"># Windows</span>
+              python --version
 
-<span class="comment"># macOS</span>
-python3 --version</div>
-          <div class="success-box">✓ 输出 Python 3.11.x 或更高版本即为成功</div>
+              <span class="comment"># macOS</span>
+              python3 --version
+            </div>
+            <div class="success-box">✓ 输出 Python 3.11.x 或更高版本即为成功</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>验证 pip（包管理器）</p>
+            <div class="code-block">pip --version</div>
+            <div class="success-box">✓ 输出 pip 版本和 Python 路径即为成功</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>安装 workshop 常用科学计算库</p>
+            <div class="code-block">pip install numpy pandas matplotlib</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p>验证库是否安装成功</p>
+            <div class="code-block">python -c "import numpy, pandas, matplotlib; print('全部安装成功 ✓')"</div>
+            <div class="success-box">✓ 终端输出"全部安装成功 ✓"即完成所有准备工作</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <p>在 VS Code 中运行第一个脚本</p>
+            <p class="sub">新建文件 <code>test.py</code>，输入以下内容，按右上角 ▶ 运行按钮</p>
+            <div class="code-block">print("Hello, AI Workshop! 🎉")</div>
+            <p class="sub" style="margin-top:6px;">集成终端出现输出即说明环境配置完全正确</p>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <p>验证 pip（包管理器）</p>
-          <div class="code-block">pip --version</div>
-          <div class="success-box">✓ 输出 pip 版本和 Python 路径即为成功</div>
+      <hr class="divider">
+      <div class="section">
+        <div class="section-title">常见问题排查</div>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p><code>python</code> 命令不识别（Windows）</p>
+            <p class="sub">重新运行 Python 安装程序 → 选 "Modify" → 勾选 "Add Python to PATH" → 重启命令提示符</p>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <p>安装 workshop 常用科学计算库</p>
-          <div class="code-block">pip install numpy pandas matplotlib</div>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p>VS Code 找不到 Python 解释器</p>
+            <p class="sub">按 <code>Ctrl/Cmd+Shift+P</code> → 搜索 "Python: Select Interpreter" → 选择已安装的 Python 版本</p>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <p>验证库是否安装成功</p>
-          <div class="code-block">python -c "import numpy, pandas, matplotlib; print('全部安装成功 ✓')"</div>
-          <div class="success-box">✓ 终端输出"全部安装成功 ✓"即完成所有准备工作</div>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p>macOS 上 <code>python</code> 指向旧版 Python 2</p>
+            <p class="sub">始终使用 <code>python3</code> 和 <code>pip3</code> 命令，macOS 系统保留 <code>python</code> 指向 Python 2
+              是正常现象</p>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <div class="step-body">
-          <p>在 VS Code 中运行第一个脚本</p>
-          <p class="sub">新建文件 <code>test.py</code>，输入以下内容，按右上角 ▶ 运行按钮</p>
-          <div class="code-block">print("Hello, AI Workshop! 🎉")</div>
-          <p class="sub" style="margin-top:6px;">集成终端出现输出即说明环境配置完全正确</p>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p>pip 安装库时提示权限错误</p>
+            <p class="sub">在命令末尾添加 <code>--user</code> 参数：<code>pip install numpy --user</code></p>
+          </div>
         </div>
       </div>
     </div>
-    <hr class="divider">
-    <div class="section">
-      <div class="section-title">常见问题排查</div>
-      <div class="step">
-        <div class="step-num">?</div>
-        <div class="step-body">
-          <p><code>python</code> 命令不识别（Windows）</p>
-          <p class="sub">重新运行 Python 安装程序 → 选 "Modify" → 勾选 "Add Python to PATH" → 重启命令提示符</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">?</div>
-        <div class="step-body">
-          <p>VS Code 找不到 Python 解释器</p>
-          <p class="sub">按 <code>Ctrl/Cmd+Shift+P</code> → 搜索 "Python: Select Interpreter" → 选择已安装的 Python 版本</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">?</div>
-        <div class="step-body">
-          <p>macOS 上 <code>python</code> 指向旧版 Python 2</p>
-          <p class="sub">始终使用 <code>python3</code> 和 <code>pip3</code> 命令，macOS 系统保留 <code>python</code> 指向 Python 2 是正常现象</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">?</div>
-        <div class="step-body">
-          <p>pip 安装库时提示权限错误</p>
-          <p class="sub">在命令末尾添加 <code>--user</code> 参数：<code>pip install numpy --user</code></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
+  </main>
 
-<footer>
-  AI 辅助科研 Workshop · 环境安装教程
-</footer>
+  <footer>
+    AI 辅助科研 Workshop · 环境安装教程
+  </footer>
 
-<script>
-function switchTab(id) {
-  document.querySelectorAll('.tab').forEach((t, i) => {
-    const ids = ['win','mac','ext','verify'];
-    t.classList.toggle('active', ids[i] === id);
-  });
-  document.querySelectorAll('.panel').forEach(p => {
-    p.classList.toggle('active', p.id === 'panel-' + id);
-  });
-}
-</script>
+  <script>
+    function switchTab(id) {
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        const ids = ['win', 'mac', 'ext', 'verify'];
+        t.classList.toggle('active', ids[i] === id);
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'panel-' + id);
+      });
+    }
+  </script>
 </body>
+
 </html>
