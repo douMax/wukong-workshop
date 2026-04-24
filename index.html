@@ -38,19 +38,30 @@
       --red: #8b1a1a;
       --red-bg: #fce8e8;
       --red-border: #f0a8a8;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+      --purple-border: #d8b4fe;
       --mono: 'DM Mono', monospace;
       --sans: 'Noto Sans SC', sans-serif;
+      --sidebar-w: 220px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
     }
 
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
-    /* HEADER */
+    /* HEADER (full width) */
     header {
       background: var(--text);
       color: #fff;
@@ -71,7 +82,7 @@
     }
 
     .header-inner {
-      max-width: 800px;
+      max-width: 1020px;
       margin: 0 auto;
       position: relative;
     }
@@ -96,7 +107,7 @@
     header p {
       font-size: 15px;
       color: rgba(255, 255, 255, 0.6);
-      max-width: 480px;
+      max-width: 520px;
     }
 
     .header-chips {
@@ -115,78 +126,103 @@
       color: rgba(255, 255, 255, 0.7);
     }
 
-    /* MAIN */
-    main {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
-    }
-
-    /* TABS */
-    .tabs {
+    /* === LAYOUT: sidebar + main === */
+    .layout {
       display: flex;
-      gap: 4px;
-      margin-bottom: 1.5rem;
-      background: var(--surface2);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      flex: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 1.5rem;
     }
 
-    .tab {
-      flex: 1;
-      padding: 8px 12px;
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      padding: 2rem 1.5rem 2rem 0;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 0.75rem;
+      font-family: var(--mono);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 7px 12px;
       font-size: 13px;
       font-weight: 500;
-      font-family: var(--sans);
-      cursor: pointer;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
       color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 6px;
       transition: all 0.15s;
-      white-space: nowrap;
+      border-left: 3px solid transparent;
+      line-height: 1.3;
     }
 
-    .tab:hover:not(.active) {
+    .sidebar-nav a:hover {
+      background: var(--surface2);
       color: var(--text);
-      background: rgba(0, 0, 0, 0.04);
     }
 
-    .tab.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    .sidebar-nav a.active {
+      color: var(--blue);
+      background: var(--blue-bg);
+      border-left-color: var(--blue);
     }
 
-    /* PANEL */
-    .panel {
-      display: none;
-      animation: fadeIn 0.2s ease;
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 2rem 0 4rem 2rem;
+      border-left: 1px solid var(--border);
     }
 
-    .panel.active {
-      display: block;
+    /* SECTIONS */
+    .section-block {
+      margin-bottom: 3rem;
+      scroll-margin-top: 24px;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-
-      to {
-        opacity: 1;
-        transform: none;
-      }
+    .section-block:last-child {
+      margin-bottom: 0;
     }
 
-    /* SECTION */
-    .section {
-      margin-bottom: 2rem;
+    .section-heading {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .section-title {
+    .section-heading .emoji {
+      font-size: 22px;
+    }
+
+    .subsection-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
@@ -206,6 +242,7 @@
       color: var(--blue);
       border: 1px solid var(--blue-border);
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .badge-req {
@@ -218,6 +255,12 @@
       background: var(--surface2);
       color: var(--text-muted);
       border-color: var(--border);
+    }
+
+    .badge-purple {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: var(--purple-border);
     }
 
     hr.divider {
@@ -344,47 +387,45 @@
       color: var(--red);
     }
 
-    /* EXT CARDS */
-    .ext-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      transition: border-color 0.15s;
-    }
-
-    .ext-card:hover {
-      border-color: var(--border-md);
-    }
-
-    .ext-icon {
-      width: 36px;
-      height: 36px;
+    .purple-box {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      color: var(--purple);
       border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 8px 0;
+    }
+
+    /* KEY-VALUE LIST */
+    .kv-list {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .kv-key {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 8px;
+      color: var(--text);
       flex-shrink: 0;
     }
 
-    .ext-name {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ext-desc {
-      font-size: 12px;
+    .kv-desc {
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
     /* FOOTER */
@@ -397,18 +438,45 @@
       font-family: var(--mono);
     }
 
-    @media (max-width: 560px) {
-      header {
-        padding: 2rem 1.25rem 1.75rem;
+    @media (max-width: 720px) {
+      .layout {
+        flex-direction: column;
+        padding: 0 1rem;
+      }
+
+      .sidebar {
+        width: 100%;
+        position: static;
+        max-height: none;
+        padding: 1.5rem 0 0.5rem;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .sidebar-nav a {
+        font-size: 12px;
+        padding: 5px 10px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      .sidebar-nav a.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--blue);
       }
 
       main {
-        padding: 1.5rem 1rem 3rem;
+        padding: 1.5rem 0 3rem;
+        border-left: none;
+        border-top: 1px solid var(--border);
       }
 
-      .tab {
-        font-size: 12px;
-        padding: 7px 8px;
+      header {
+        padding: 2rem 1.25rem 1.75rem;
       }
 
       .code-block {
@@ -422,30 +490,41 @@
 
   <header>
     <div class="header-inner">
-      <div class="header-tag">AI 辅助科研 Workshop</div>
+      <div class="header-tag">Workshop</div>
       <h1>环境安装教程</h1>
-      <p>VS Code + Python — Windows &amp; macOS 安装指南</p>
+      <p>VS Code + Python + Cline / DeepSeek — Windows & macOS 安装指南</p>
       <div class="header-chips">
         <span class="chip">Python 3.11+</span>
         <span class="chip">VS Code</span>
+        <span class="chip">Cline</span>
+        <span class="chip">DeepSeek API</span>
         <span class="chip">pip</span>
-        <span class="chip">numpy · pandas · matplotlib</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('win')">🪟 Windows</button>
-      <button class="tab" onclick="switchTab('mac')">🍎 macOS</button>
-      <button class="tab" onclick="switchTab('ext')">🧩 VS Code 插件</button>
-      <button class="tab" onclick="switchTab('verify')">✅ 验证安装</button>
-    </div>
+  <div class="layout">
+    <!-- SIDEBAR NAV -->
+    <aside class="sidebar">
+      <div class="sidebar-title">目录</div>
+      <nav class="sidebar-nav">
+        <a href="#section-win" class="active">🪟 Windows 环境安装</a>
+        <a href="#section-mac">🍎 macOS 环境安装</a>
+        <a href="#section-cline">🤖 Cline + DeepSeek 配置</a>
+        <a href="#section-verify">✅ 验证安装</a>
+      </nav>
+    </aside>
 
-    <!-- WINDOWS -->
-    <div class="panel active" id="panel-win">
-      <div class="section">
-        <div class="section-title">第一步：安装 Python <span class="badge">Python 3.11+</span></div>
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- ============================== -->
+      <!-- WINDOWS -->
+      <!-- ============================== -->
+      <section class="section-block" id="section-win">
+        <h2 class="section-heading"><span class="emoji">🪟</span> Windows 环境安装</h2>
+
+        <div class="subsection-title">1. 安装 Python <span class="badge">Python 3.11+</span></div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -458,7 +537,7 @@
           <div class="step-num">2</div>
           <div class="step-body">
             <p>运行安装程序 — 关键步骤</p>
-            <div class="tip">⚠️ 安装界面底部务必勾选 <strong>"Add Python to PATH"</strong>，否则终端无法识别 python 命令</div>
+            <div class="tip">⚠️ 安装界面底部务必勾选 <strong>"Add Python to PATH"</strong>，否则终端无法识别 <code>python</code> 命令</div>
             <p class="sub" style="margin-top:8px;">然后点击 "Install Now" 完成安装</p>
           </div>
         </div>
@@ -470,10 +549,10 @@
             <p class="sub">应输出类似 <code>Python 3.11.x</code></p>
           </div>
         </div>
-      </div>
-      <hr class="divider">
-      <div class="section">
-        <div class="section-title">第二步：安装 VS Code</div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">2. 安装 VS Code</div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -497,13 +576,15 @@
             <p class="sub">按 <code>Ctrl + `</code>（反引号）打开终端面板，后续所有命令都在这里运行</p>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- MACOS -->
-    <div class="panel" id="panel-mac">
-      <div class="section">
-        <div class="section-title">方式 A：官网安装 <span class="badge">推荐新手</span></div>
+      <!-- ============================== -->
+      <!-- MACOS -->
+      <!-- ============================== -->
+      <section class="section-block" id="section-mac">
+        <h2 class="section-heading"><span class="emoji">🍎</span> macOS 环境安装</h2>
+
+        <div class="subsection-title">方式 A：官网安装 <span class="badge">推荐新手</span></div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -518,7 +599,8 @@
           <div class="step-body">
             <p>安装后运行证书脚本（重要，否则网络请求会报错）</p>
             <p class="sub">在 Finder 中找到 <code>/Applications/Python 3.x/</code> 文件夹，双击运行
-              <code>Install Certificates.command</code></p>
+              <code>Install Certificates.command</code>
+            </p>
           </div>
         </div>
         <div class="step">
@@ -529,10 +611,10 @@
             <p class="sub">macOS 上请使用 <code>python3</code>，系统自带的 <code>python</code> 是旧版 Python 2</p>
           </div>
         </div>
-      </div>
-      <hr class="divider">
-      <div class="section">
-        <div class="section-title">方式 B：Homebrew 安装 <span class="badge">推荐有经验用户</span></div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">方式 B：Homebrew 安装 <span class="badge">推荐有经验用户</span></div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -548,10 +630,10 @@
             <div class="code-block">brew install python</div>
           </div>
         </div>
-      </div>
-      <hr class="divider">
-      <div class="section">
-        <div class="section-title">安装 VS Code（macOS）</div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">安装 VS Code（macOS）</div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -559,7 +641,8 @@
             <a class="link-btn" href="https://code.visualstudio.com/download" target="_blank">↗
               code.visualstudio.com/download</a>
             <p class="sub">⚠️ 注意区分芯片：M 系列芯片选 <strong>"Apple Silicon"</strong>，Intel 芯片选
-              <strong>"Intel"</strong><br>不确定的话：苹果菜单 → 关于本机 → 查看"芯片"或"处理器"</p>
+              <strong>"Intel"</strong><br>不确定的话：苹果菜单 → 关于本机 → 查看"芯片"或"处理器"
+            </p>
           </div>
         </div>
         <div class="step">
@@ -575,71 +658,131 @@
             <p class="sub">打开 VS Code → 按 <code>Cmd + Shift + P</code> → 搜索 "Shell Command" → 点击 <strong>"Install 'code'
                 command in PATH"</strong></p>
             <div class="code-block"><span class="comment"># 之后可在终端用此命令直接打开项目</span>
-              code . </div>
+              code .</div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- EXTENSIONS -->
-    <div class="panel" id="panel-ext">
-      <div class="section">
-        <div class="section-title">必装插件</div>
-        <div class="ext-card">
-          <div class="ext-icon" style="background:#e8f0fb;">🐍</div>
-          <div>
-            <div class="ext-name">Python <span class="badge badge-req">必装</span></div>
-            <div class="ext-desc">微软官方插件 — 语法高亮、自动补全、调试、虚拟环境管理</div>
-          </div>
-        </div>
-        <div class="ext-card">
-          <div class="ext-icon" style="background:#fef3e2;">📓</div>
-          <div>
-            <div class="ext-name">Jupyter <span class="badge badge-req">必装</span></div>
-            <div class="ext-desc">在 VS Code 内运行 .ipynb Notebook，非常适合教学演示</div>
-          </div>
-        </div>
-      </div>
-      <div class="section">
-        <div class="section-title">推荐插件</div>
-        <div class="ext-card">
-          <div class="ext-icon" style="background:#e6f4ea;">🔬</div>
-          <div>
-            <div class="ext-name">Pylance <span class="badge badge-opt">推荐</span></div>
-            <div class="ext-desc">更强的类型检查和智能提示，安装 Python 插件时通常会自动推荐</div>
-          </div>
-        </div>
-        <div class="ext-card">
-          <div class="ext-icon" style="background:#f0efe9;">🎨</div>
-          <div>
-            <div class="ext-name">indent-rainbow <span class="badge badge-opt">可选</span></div>
-            <div class="ext-desc">用颜色区分缩进层级，Python 初学者特别友好</div>
-          </div>
-        </div>
-      </div>
-      <hr class="divider">
-      <div class="section">
-        <div class="section-title">如何安装插件</div>
+      <!-- ============================== -->
+      <!-- CLINE + DEEPSEEK -->
+      <!-- ============================== -->
+      <section class="section-block" id="section-cline">
+        <h2 class="section-heading"><span class="emoji">🤖</span> Cline 插件 + DeepSeek 配置</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:1.25rem;">
+          本次 Workshop 将全程使用 <strong>Cline</strong>（VS Code 中的 AI 编程助手）配合 <strong>DeepSeek API</strong> 来辅助动手实操。
+          请按以下步骤完成配置。
+        </p>
+
+        <div class="subsection-title">1. 安装 Cline 插件 <span class="badge badge-purple">必装</span></div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <p>打开扩展面板</p>
+            <p>打开 VS Code 扩展面板</p>
             <p class="sub">左侧栏点击方块图标（Extensions），或按 <code>Ctrl+Shift+X</code>（macOS: <code>Cmd+Shift+X</code>）</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <p>搜索插件名，点击 <strong>Install</strong> 即可</p>
+            <p>搜索 <strong>Cline</strong> 并安装</p>
+            <p class="sub">在搜索框中输入 <code>Cline</code>，找到由 <strong>saoudrizwan</strong> 发布的 <strong>Cline</strong> 插件，点击
+              <strong>Install</strong>
+            </p>
+            <a class="link-btn" href="https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev"
+              target="_blank">↗ 在 VS Code Marketplace 查看</a>
           </div>
         </div>
-      </div>
-    </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>验证安装成功</p>
+            <p class="sub">安装完成后，VS Code 左侧活动栏会出现一个 <strong>Cline 图标</strong>（🤖），点击即可打开 Cline 面板</p>
+          </div>
+        </div>
 
-    <!-- VERIFY -->
-    <div class="panel" id="panel-verify">
-      <div class="section">
-        <div class="section-title">安装验证清单</div>
+        <hr class="divider">
+
+        <div class="subsection-title">2. 获取 DeepSeek API Key</div>
+        <div class="success-box" style="margin-bottom:1rem;">
+          🎁 本次 Workshop 我们会提供 API Key，<strong>有效期为 24 小时</strong>。
+        </div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>注册 DeepSeek 账号并登录</p>
+            <a class="link-btn" href="https://platform.deepseek.com/" target="_blank">↗ platform.deepseek.com</a>
+            <p class="sub">使用邮箱或手机号注册，登录后进入 API Keys 管理页面</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>创建 API Key</p>
+            <p class="sub">点击 <strong>"Create API Key"</strong> → 输入名称（如 <code>workshop</code>）→ 复制生成的密钥并保存到安全位置</p>
+            <div class="tip">⚠️ 密钥只在创建时显示一次，关闭页面后将无法再次查看。建议立即粘贴到 VS Code 配置中或密码管理器中。</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">3. 在 Cline 中配置 DeepSeek</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>打开 Cline 设置</p>
+            <p class="sub">点击 VS Code 左侧活动栏的 Cline 图标 → 点击面板右上角的 <strong>齿轮图标 ⚙️（Settings）</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>配置 API Provider 和 Model</p>
+            <p class="sub">按照下表填写配置：</p>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">API Provider</span>
+                <span class="kv-desc">选择 <strong>OpenAI Compatible</strong></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Base URL</span>
+                <span class="kv-desc"><code>https://api.deepseek.com/v1</code></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">API Key</span>
+                <span class="kv-desc">粘贴刚才复制的 DeepSeek API Key</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Model ID</span>
+                <span class="kv-desc"><code>deepseek-chat</code>（推荐）或 <code>deepseek-reasoner</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>保存设置</p>
+            <p class="sub">配置完成后，Cline 面板底部会显示 <strong>"Connected"</strong> 或可用模型信息，表示连接成功</p>
+            <div class="success-box">✓ 配置完成后，你就可以在 Cline 中用自然语言描述需求，AI 会自动生成、修改代码并执行命令。</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">💡 使用提示</div>
+        <div class="purple-box">
+          <strong>Workshop 工作流：</strong> 打开 Cline 面板 → 用中文描述你想做的事情（例如"读取这个 CSV 文件并分析数据"）→ Cline 会自动生成 Python
+          代码、安装依赖、运行脚本。你可以实时查看每一步的操作和结果，再逐步迭代优化。
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- VERIFY -->
+      <!-- ============================== -->
+      <section class="section-block" id="section-verify">
+        <h2 class="section-heading"><span class="emoji">✅</span> 验证安装</h2>
+
+        <div class="subsection-title">安装验证清单</div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
@@ -685,10 +828,10 @@
             <p class="sub" style="margin-top:6px;">集成终端出现输出即说明环境配置完全正确</p>
           </div>
         </div>
-      </div>
-      <hr class="divider">
-      <div class="section">
-        <div class="section-title">常见问题排查</div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">常见问题排查</div>
         <div class="step">
           <div class="step-num">?</div>
           <div class="step-body">
@@ -718,24 +861,56 @@
             <p class="sub">在命令末尾添加 <code>--user</code> 参数：<code>pip install numpy --user</code></p>
           </div>
         </div>
-      </div>
-    </div>
-  </main>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p>Cline 显示 "Connection failed"</p>
+            <p class="sub">检查 Base URL 是否为 <code>https://api.deepseek.com/v1</code>，API Key 是否完整粘贴（注意不要有多余空格）。也可以在终端运行
+              <code>curl
+                https://api.deepseek.com/v1/models -H "Authorization: Bearer 你的key"</code> 来测试连通性
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">?</div>
+          <div class="step-body">
+            <p>DeepSeek API 余额不足</p>
+            <p class="sub">登录 <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a> →
+              Usage/API Keys 页面查看剩余额度。DeepSeek 新用户通常有免费额度，用完可在线充值</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <footer>
     AI 辅助科研 Workshop · 环境安装教程
   </footer>
 
   <script>
-    function switchTab(id) {
-      document.querySelectorAll('.tab').forEach((t, i) => {
-        const ids = ['win', 'mac', 'ext', 'verify'];
-        t.classList.toggle('active', ids[i] === id);
+    // --- Active sidebar link tracking via Intersection Observer ---
+    const sections = document.querySelectorAll('.section-block');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      let activeId = null;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          activeId = entry.target.id;
+        }
       });
-      document.querySelectorAll('.panel').forEach(p => {
-        p.classList.toggle('active', p.id === 'panel-' + id);
-      });
-    }
+      if (activeId) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
+        });
+      }
+    }, {
+      rootMargin: '-80px 0px -60% 0px',
+      threshold: 0
+    });
+
+    sections.forEach(s => observer.observe(s));
   </script>
 </body>
 
