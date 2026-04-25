@@ -34,6 +34,11 @@ env/
 Thumbs.db
 desktop.ini
 
+# --- Node / VitePress ---
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
 # --- Project-specific (workshop data generated at runtime) ---
 generated/
 output/

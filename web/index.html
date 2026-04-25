@@ -664,30 +664,52 @@
       </section>
 
       <!-- ============================== -->
-      <!-- CLINE + DEEPSEEK -->
+      <!-- AGENTS CONFIGURATION -->
       <!-- ============================== -->
       <section class="section-block" id="section-cline">
-        <h2 class="section-heading"><span class="emoji">🤖</span> Cline 插件 + DeepSeek 配置</h2>
+        <h2 class="section-heading"><span class="emoji">🤖</span> Agents 配置</h2>
         <p style="font-size:14px;color:var(--text-muted);margin-bottom:1.25rem;">
-          本次 Workshop 将全程使用 <strong>Cline</strong>（VS Code 中的 AI 编程助手）配合 <strong>DeepSeek API</strong> 来辅助动手实操。
-          请按以下步骤完成配置。
+          这里介绍两种 Agents 配置方式：方案 1 使用 VS Code 自带的 Copilot agent；方案 2 使用 Cline 插件配合自由 API。
         </p>
 
-        <div class="subsection-title">1. 安装 Cline 插件 <span class="badge badge-purple">必装</span></div>
+        <div class="subsection-title">方案 1：用 Copilot agent（VS Code 自带）</div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <p>打开 VS Code 扩展面板</p>
-            <p class="sub">左侧栏点击方块图标（Extensions），或按 <code>Ctrl+Shift+X</code>（macOS: <code>Cmd+Shift+X</code>）</p>
+            <p>VS Code 自带的 agent 方案，不需要额外插件。</p>
+            <p class="sub">注册 Copilot 账户并登录后，可直接使用 VS Code 内置的 Copilot Chat 功能。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <p>搜索 <strong>Cline</strong> 并安装</p>
-            <p class="sub">在搜索框中输入 <code>Cline</code>，找到由 <strong>saoudrizwan</strong> 发布的 <strong>Cline</strong> 插件，点击
-              <strong>Install</strong>
-            </p>
+            <p>打开 VS Code 并登录 Copilot</p>
+            <p class="sub">点击 VS Code 右下角的登录图标，按提示注册或登录 GitHub Copilot 免费版。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>启用内置 chat</p>
+            <p class="sub">登录成功后，使用 VS Code 的 Copilot Chat 功能，直接在编辑器中获得 AI 辅助建议。</p>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="subsection-title">方案 2：用 Cline 插件 + 自由 API</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>Cline 更接近 autonomous agent，会自己运行命令、检测错误并尝试更正。</p>
+            <p class="sub">它的自主性更强，适合需要让 Agent 主动完成多步任务的场景。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>安装 Cline 插件</p>
+            <p class="sub">在扩展面板搜索 <code>Cline</code>，找到后点击 <strong>Install</strong> 安装。</p>
             <a class="link-btn" href="https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev"
               target="_blank">↗ 在 VS Code Marketplace 查看</a>
           </div>
@@ -695,75 +717,50 @@
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <p>验证安装成功</p>
-            <p class="sub">安装完成后，VS Code 左侧活动栏会出现一个 <strong>Cline 图标</strong>（🤖），点击即可打开 Cline 面板</p>
+            <p>获取 OpenRouter API Key</p>
+            <p class="sub">1) 打开 <a href="https://openrouter.ai" target="_blank">openrouter.ai</a> 并注册账号；2) 进入 API Keys
+              页面；3) 创建并复制免费 API Key。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p>获取 DeepSeek API Key</p>
+            <p class="sub">1) 打开 <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a>
+              并注册账号；2) 进入 API Keys 页面；3) 创建并复制 API Key。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <p>在 Cline 中选择 Provider</p>
+            <p class="sub">打开 Cline 设置，分别选择 <code>openrouter</code> 或 <code>deepseek</code> 作为 provider，然后填写对应 API Key。
+            </p>
           </div>
         </div>
 
         <hr class="divider">
 
-        <div class="subsection-title">2. 获取 DeepSeek API Key</div>
-        <div class="success-box" style="margin-bottom:1rem;">
-          🎁 本次 Workshop 我们会提供 API Key，<strong>有效期为 24 小时</strong>。
-        </div>
+        <div class="subsection-title">如何在 Cline 中配置 API</div>
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <p>注册 DeepSeek 账号并登录</p>
-            <a class="link-btn" href="https://platform.deepseek.com/" target="_blank">↗ platform.deepseek.com</a>
-            <p class="sub">使用邮箱或手机号注册，登录后进入 API Keys 管理页面</p>
+            <p>选择对应 Provider</p>
+            <p class="sub">在 Cline 设置里直接选择 <code>openrouter</code> 或 <code>deepseek</code>，然后粘贴相应的 API Key。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <p>创建 API Key</p>
-            <p class="sub">点击 <strong>"Create API Key"</strong> → 输入名称（如 <code>workshop</code>）→ 复制生成的密钥并保存到安全位置</p>
-            <div class="tip">⚠️ 密钥只在创建时显示一次，关闭页面后将无法再次查看。建议立即粘贴到 VS Code 配置中或密码管理器中。</div>
-          </div>
-        </div>
-
-        <hr class="divider">
-
-        <div class="subsection-title">3. 在 Cline 中配置 DeepSeek</div>
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <p>打开 Cline 设置</p>
-            <p class="sub">点击 VS Code 左侧活动栏的 Cline 图标 → 点击面板右上角的 <strong>齿轮图标 ⚙️（Settings）</strong></p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <p>配置 API Provider 和 Model</p>
-            <p class="sub">按照下表填写配置：</p>
-            <div class="kv-list">
-              <div class="kv-row">
-                <span class="kv-key">API Provider</span>
-                <span class="kv-desc">选择 <strong>OpenAI Compatible</strong></span>
-              </div>
-              <div class="kv-row">
-                <span class="kv-key">Base URL</span>
-                <span class="kv-desc"><code>https://api.deepseek.com/v1</code></span>
-              </div>
-              <div class="kv-row">
-                <span class="kv-key">API Key</span>
-                <span class="kv-desc">粘贴刚才复制的 DeepSeek API Key</span>
-              </div>
-              <div class="kv-row">
-                <span class="kv-key">Model ID</span>
-                <span class="kv-desc"><code>deepseek-chat</code>（推荐）或 <code>deepseek-reasoner</code></span>
-              </div>
-            </div>
+            <p>填写 API Key</p>
+            <p class="sub">按照 provider 要求粘贴到 <strong>API Key</strong> 字段，通常不需要手动配置 Base URL。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <p>保存设置</p>
-            <p class="sub">配置完成后，Cline 面板底部会显示 <strong>"Connected"</strong> 或可用模型信息，表示连接成功</p>
-            <div class="success-box">✓ 配置完成后，你就可以在 Cline 中用自然语言描述需求，AI 会自动生成、修改代码并执行命令。</div>
+            <p>保存并验证连接</p>
+            <p class="sub">保存后，Cline 面板应该显示 <strong>Connected</strong> 或可用模型信息。</p>
           </div>
         </div>
 
@@ -771,8 +768,8 @@
 
         <div class="subsection-title">💡 使用提示</div>
         <div class="purple-box">
-          <strong>Workshop 工作流：</strong> 打开 Cline 面板 → 用中文描述你想做的事情（例如"读取这个 CSV 文件并分析数据"）→ Cline 会自动生成 Python
-          代码、安装依赖、运行脚本。你可以实时查看每一步的操作和结果，再逐步迭代优化。
+          <strong>Workshop 工作流：</strong> 方案 1 想快速体验时选 Copilot agent，方案 2 想用更灵活 API 时选 Cline + 自由 API，必要时用 DeepSeek
+          付费版获得更稳定连接体验。
         </div>
       </section>
 

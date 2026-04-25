@@ -1,0 +1,132 @@
+/* ── Custom theme: clean, professional doc style ── */
+
+:root {
+  /* Brand colors */
+  --vp-c-brand-1: #1a5fb4;
+  --vp-c-brand-2: #185fa5;
+  --vp-c-brand-3: #1450a0;
+  --vp-c-brand-soft: rgba(26, 95, 180, 0.14);
+
+  /* Typography */
+  --vp-font-family-base:
+    "Noto Sans SC", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: "DM Mono", ui-monospace, "Menlo", monospace;
+}
+
+/* Dark theme */
+.dark {
+  --vp-c-brand-1: #5b9cf0;
+  --vp-c-brand-2: #7ab4f5;
+  --vp-c-brand-3: #3d87e0;
+  --vp-c-brand-soft: rgba(91, 156, 240, 0.14);
+}
+
+/* ── Inline code ── */
+.vp-doc :not(pre) > code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* ── Analysis cards grid ── */
+.analysis-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 1.5rem 0;
+}
+
+.analysis-card {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.analysis-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.analysis-card.card-blue::before {
+  background: #378add;
+}
+.analysis-card.card-teal::before {
+  background: #1d9e75;
+}
+.analysis-card.card-coral::before {
+  background: #d85a30;
+}
+
+.analysis-card h4 {
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.analysis-card .en-label {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.analysis-card.card-blue .en-label {
+  color: #185fa5;
+}
+.analysis-card.card-teal .en-label {
+  color: #0f6e56;
+}
+.analysis-card.card-coral .en-label {
+  color: #993c1d;
+}
+
+.analysis-card p {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Tech tag pills ── */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.tech-tag {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+}
+
+/* ── Image styling ── */
+.vp-doc img {
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* ── Table ── */
+.vp-doc table {
+  font-size: 13px;
+}
+
+.vp-doc table th {
+  font-weight: 600;
+  white-space: nowrap;
+}

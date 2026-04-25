@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分析方法知识卡片 — 黑神话悟空 Steam 评论</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sans: 'Noto Sans SC', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --bg: #f2f0eb;
+      --surface: #ffffff;
+      --ink: #1a1917;
+      --ink-mid: #4a4540;
+      --ink-light: #888078;
+      --ink-faint: #c0b8b0;
+      --border: rgba(26, 20, 18, 0.1);
+      --border-md: rgba(26, 20, 18, 0.18);
+      --blue: #185FA5;
+      --blue-mid: #378ADD;
+      --blue-light: #ddeaf8;
+      --blue-faint: #f0f6fd;
+      --teal: #0F6E56;
+      --teal-mid: #1D9E75;
+      --teal-light: #ddf0e6;
+      --teal-faint: #f0faf5;
+      --coral: #993C1D;
+      --coral-mid: #D85A30;
+      --coral-light: #fde8e0;
+      --coral-faint: #fff4f0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      padding: 3rem 2rem 4rem;
+      min-height: 100vh;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--ink-light);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── card shell ── */
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 22px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .card-blue .card-header::before {
+      background: var(--blue-mid);
+    }
+
+    .card-teal .card-header::before {
+      background: var(--teal-mid);
+    }
+
+    .card-coral .card-header::before {
+      background: var(--coral-mid);
+    }
+
+    .en-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-blue .en-label {
+      color: var(--blue);
+    }
+
+    .card-teal .en-label {
+      color: var(--teal);
+    }
+
+    .card-coral .en-label {
+      color: var(--coral);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* ── body rows ── */
+    .card-body {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .row-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .card-blue .row-label {
+      color: var(--blue);
+    }
+
+    .card-teal .row-label {
+      color: var(--teal);
+    }
+
+    .card-coral .row-label {
+      color: var(--coral);
+    }
+
+    .row-text {
+      font-size: 13px;
+      color: var(--ink-mid);
+      line-height: 1.65;
+    }
+
+    .row-divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── tags ── */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+    }
+
+    .card-blue .tag {
+      background: var(--blue-faint);
+      color: var(--blue);
+      border-color: #b8d4f0;
+    }
+
+    .card-teal .tag {
+      background: var(--teal-faint);
+      color: var(--teal);
+      border-color: #a0d8bc;
+    }
+
+    .card-coral .tag {
+      background: var(--coral-faint);
+      color: var(--coral);
+      border-color: #f8c4a8;
+    }
+
+    /* ── output items ── */
+    .out-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .out-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-mid);
+      line-height: 1.55;
+    }
+
+    .out-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .card-blue .out-dot {
+      background: var(--blue-mid);
+    }
+
+    .card-teal .out-dot {
+      background: var(--teal-mid);
+    }
+
+    .card-coral .out-dot {
+      background: var(--coral-mid);
+    }
+
+    /* ── footer ── */
+    .card-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .footer-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .card-blue .footer-label {
+      color: var(--blue);
+    }
+
+    .card-teal .footer-label {
+      color: var(--teal);
+    }
+
+    .card-coral .footer-label {
+      color: var(--coral);
+    }
+
+    .lib-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink-mid);
+      border: 1px solid var(--border-md);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-header">
+    <h1>文本分析方法知识卡片</h1>
+    <p>黑神话悟空 · Steam 评论数据集 · 8,000 条</p>
+  </div>
+
+  <div class="cards">
+
+    <!-- ── 主题分析 ── -->
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="en-label">Topic Modeling</div>
+        <div class="card-title">主题分析</div>
+        <div class="card-desc">自动发现评论中反复出现的核心话题，将 8000 条评论归纳为若干主题群</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="row-label">核心方法</div>
+          <div class="row-text"><a href="https://en.wikipedia.org/wiki/Latent_Dirichlet_allocation" target="_blank"
+              style="color: var(--blue); text-decoration: none; border-bottom: 1px dotted var(--blue);">LDA（隐含狄利克雷分配）</a>对文本进行无监督聚类，自动归纳每个主题的关键词分布
+          </div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">适用研究问题</div>
+          <div class="row-text">玩家在谈论哪些方面？战斗系统、剧情故事、画面表现、性能优化……各占多少比重？</div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">输入数据</div>
+          <div class="tag-row">
+            <span class="tag">评论文本</span>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">分析输出</div>
+          <div class="out-list">
+            <div class="out-item">
+              <div class="out-dot"></div>N 个主题 + 每个主题的 Top 关键词
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>每条评论归属的主题编号与概率
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>主题占比分布图 / 交互式探索 HTML
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="footer-label">Python 库</span>
+        <a href="https://radimrehurek.com/gensim/" target="_blank" class="lib-tag"
+          style="text-decoration: none;">gensim</a>
+        <a href="https://scikit-learn.org/" target="_blank" class="lib-tag" style="text-decoration: none;">sklearn</a>
+        <a href="https://github.com/bmabey/pyLDAvis" target="_blank" class="lib-tag"
+          style="text-decoration: none;">pyLDAvis</a>
+        <a href="https://www.nltk.org/" target="_blank" class="lib-tag" style="text-decoration: none;">nltk</a>
+      </div>
+    </div>
+
+    <!-- ── 情感分析 ── -->
+    <div class="card card-teal">
+      <div class="card-header">
+        <div class="en-label">Sentiment Analysis</div>
+        <div class="card-title">情感分析</div>
+        <div class="card-desc">判断每条评论的情绪极性，量化玩家的整体满意度与情感趋势变化</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="row-label">核心方法</div>
+          <div class="row-text">规则词典（<a href="https://github.com/cjhutto/vaderSentiment" target="_blank"
+              style="color: var(--teal); text-decoration: none; border-bottom: 1px dotted var(--teal);">VADER</a>）快速评分，或预训练模型（<a
+              href="https://huggingface.co/docs/transformers/model_doc/bert" target="_blank"
+              style="color: var(--teal); text-decoration: none; border-bottom: 1px dotted var(--teal);">BERT</a>）精细分类，输出
+            −1 到 +1 的情感分数</div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">适用研究问题</div>
+          <div class="row-text">玩家整体满意度如何？哪些话题最容易引发负面情绪？情感随版本更新如何演变？</div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">输入数据</div>
+          <div class="tag-row">
+            <span class="tag">评论文本</span>
+            <span class="tag">好评/差评标签</span>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">分析输出</div>
+          <div class="out-list">
+            <div class="out-item">
+              <div class="out-dot"></div>每条评论的正面 / 负面 / 中性分类
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>情感分数分布直方图
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>情感随时间变化的趋势折线图
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="footer-label">Python 库</span>
+        <a href="https://github.com/cjhutto/vaderSentiment" target="_blank" class="lib-tag"
+          style="text-decoration: none;">vaderSentiment</a>
+        <a href="https://huggingface.co/docs/transformers/" target="_blank" class="lib-tag"
+          style="text-decoration: none;">transformers</a>
+        <a href="https://textblob.readthedocs.io/" target="_blank" class="lib-tag"
+          style="text-decoration: none;">textblob</a>
+      </div>
+    </div>
+
+    <!-- ── 共现分析 ── -->
+    <div class="card card-coral">
+      <div class="card-header">
+        <div class="en-label">Co-occurrence Analysis</div>
+        <div class="card-title">共现分析</div>
+        <div class="card-desc">挖掘词语之间的关联网络，揭示玩家习惯将哪些概念联系在一起讨论</div>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="row-label">核心方法</div>
+          <div class="row-text">统计词语在同一条评论中同时出现的频率，构建加权词语关联网络图</div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">适用研究问题</div>
+          <div class="row-text">哪些概念被玩家关联在一起？"Boss + 难度"还是"画面 + 优化"？哪个词是话题核心枢纽？</div>
+        </div>
+        <div class="row-divider"></div>
+        <div>
+          <div class="row-label">输入数据</div>
+          <div class="tag-row">
+            <span class="tag">分词后的文本</span>
+            <span class="tag">关键词列表</span>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">分析输出</div>
+          <div class="out-list">
+            <div class="out-item">
+              <div class="out-dot"></div>词语共现矩阵热力图
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>词语关联网络图（节点大小=词频，边粗细=共现强度）
+            </div>
+            <div class="out-item">
+              <div class="out-dot"></div>高频词对排行榜
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="footer-label">Python 库</span>
+        <a href="https://networkx.org/" target="_blank" class="lib-tag" style="text-decoration: none;">networkx</a>
+        <a href="https://github.com/fxsjy/jieba" target="_blank" class="lib-tag"
+          style="text-decoration: none;">jieba</a>
+        <a href="https://matplotlib.org/" target="_blank" class="lib-tag" style="text-decoration: none;">matplotlib</a>
+        <a href="https://www.nltk.org/" target="_blank" class="lib-tag" style="text-decoration: none;">nltk</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 提示词样例区域 ── -->
+  <div style="max-width: 1100px; margin: 3rem auto 0;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h2 style="font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 8px;">
+        AI 提示词样例
+      </h2>
+      <p style="font-size: 13px; color: var(--ink-light);">
+        复制以下提示词，让 AI 助手帮你完成对应的文本分析任务
+      </p>
+    </div>
+
+    <!-- 主题分析提示词 -->
+    <div
+      style="background: var(--blue-faint); border: 1px solid #b8d4f0; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--blue-mid);"></div>
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--blue); margin: 0;">主题分析 · 提示词样例</h3>
+      </div>
+      <div
+        style="background: var(--surface); border-radius: 8px; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink-mid); overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap; word-wrap: break-word;">我有一份 Steam 游戏评论数据集，存储在 CSV 文件中。
+
+<strong style="color: var(--blue);">第一步：数据探索</strong>
+请先读取 CSV 文件并：
+1. 打印所有列名和数据类型
+2. 显示前 5 行数据样例
+3. 统计数据基本信息（总行数、缺失值等）
+4. 确认评论文本所在的列名
+
+<strong style="color: var(--blue);">第二步：主题建模分析</strong>
+使用 <strong>LDA（Latent Dirichlet Allocation）</strong> 模型对评论文本进行主题提取：
+- 主题数量设为 5-8 个
+- 每个主题提取 Top 10 关键词
+- 生成主题占比柱状图，保存为 output_topic/topic_distribution.png
+- 生成交互式主题可视化（使用 pyLDAvis）
+
+推荐使用的 Python 库：gensim, sklearn, pyLDAvis, nltk/jieba, matplotlib</pre>
+      </div>
+    </div>
+
+    <!-- 情感分析提示词 -->
+    <div
+      style="background: var(--teal-faint); border: 1px solid #a0d8bc; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--teal-mid);"></div>
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--teal); margin: 0;">情感分析 · 提示词样例</h3>
+      </div>
+      <div
+        style="background: var(--surface); border-radius: 8px; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink-mid); overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap; word-wrap: break-word;">我有一份 Steam 游戏评论数据集，存储在 CSV 文件中。
+
+<strong style="color: var(--teal);">第一步：数据探索</strong>
+请先读取 CSV 文件并：
+1. 打印所有列名和数据类型
+2. 显示前 5 行数据样例
+3. 确认评论文本列和好评/差评标签列的列名
+
+<strong style="color: var(--teal);">第二步：情感分析</strong>
+判断每条评论的情绪极性，使用以下方法之一：
+- <strong>方案一</strong>：使用 VADER 进行快速情感评分（适合英文）
+- <strong>方案二</strong>：使用预训练 BERT 模型进行精细分析
+
+分析要求：
+- 对每条评论计算情感分数（-1 到 +1）
+- 分类为正面/负面/中性
+- 与 Steam 的好评/差评标签对比验证
+- 绘制情感分布图和时间趋势图
+- 保存结果到 output_sentiment/ 目录
+
+推荐使用的 Python 库：vaderSentiment, transformers, matplotlib, seaborn</pre>
+      </div>
+    </div>
+
+    <!-- 共现分析提示词 -->
+    <div
+      style="background: var(--coral-faint); border: 1px solid #f8c4a8; border-radius: 12px; padding: 24px; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--coral-mid);"></div>
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--coral); margin: 0;">共现分析 · 提示词样例</h3>
+      </div>
+      <div
+        style="background: var(--surface); border-radius: 8px; padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--ink-mid); overflow-x: auto;">
+        <pre style="margin: 0; white-space: pre-wrap; word-wrap: break-word;">我有一份 Steam 游戏评论数据集，存储在 CSV 文件中。
+
+<strong style="color: var(--coral);">第一步：数据探索</strong>
+请先读取 CSV 文件并：
+1. 打印所有列名和数据类型
+2. 显示前 5 行数据样例
+3. 确认评论文本所在的列名
+
+<strong style="color: var(--coral);">第二步：共现网络分析</strong>
+挖掘词语之间的关联网络，使用 <strong>NetworkX</strong> 构建词语共现图：
+- 对文本进行分词和预处理（nltk/jieba）
+- 统计词对在同一条评论中的共现次数
+- 构建共现矩阵和网络图
+- 节点大小 = 词频，边粗细 = 共现强度
+- 使用社区检测算法识别词语聚类
+- 计算度中心性、介数中心性等网络指标
+
+输出要求：
+- 词频条形图、共现矩阵热力图、网络可视化图
+- 保存到 output_cooccurrence/ 目录
+
+推荐使用的 Python 库：networkx, nltk/jieba, matplotlib, seaborn</pre>
+      </div>
+    </div>
+
+    <!-- 使用提示 -->
+    <div
+      style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 24px;">
+      <div style="font-size: 13px; color: var(--ink-mid); line-height: 1.7;">
+        <strong style="color: var(--ink);">💡 使用提示：</strong>
+        <ul style="margin: 8px 0 0 20px; padding: 0;">
+          <li style="margin-bottom: 6px;">将上述提示词复制给 AI 助手（如 Claude、ChatGPT、Cursor 等）</li>
+          <li style="margin-bottom: 6px;">AI 会先探索数据结构，然后使用相应的分析方法和模型</li>
+          <li style="margin-bottom: 6px;">可根据实际需求调整参数（如主题数量、情感阈值等）</li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
